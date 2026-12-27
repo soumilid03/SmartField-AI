@@ -1,0 +1,82 @@
+{% extends "index.html" %}
+{% block content %}
+
+<style>
+  .content-wrapper {
+    min-height: calc(100vh - 100px); /* adjust based on footer height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .result-card {
+    background: #f4f4f4; /* light grey background */
+    border-radius: 12px;
+    padding: 30px 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .result-card h3 {
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #2E7D32; /* dark green */
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+
+  .prediction-result {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #FBC02D; /* vibrant yellow for prediction result */
+    background-color: #fff8e1; /* soft yellow background */
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 15px;
+    box-shadow: 0 2px 8px rgba(251, 192, 45, 0.4);
+  }
+
+  .info-text {
+    font-size: 1rem;
+    color: #757575; /* grey text for subtlety */
+    margin-top: 10px;
+  }
+
+  .btn-home {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    background-color: #4CAF50; /* green */
+    color: white;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-home:hover {
+    background-color: #388E3C;
+    transform: translateY(-2px);
+    text-decoration: none;
+    color: white;
+  }
+</style>
+
+<div class="content-wrapper">
+  <div class="container pt-5">
+    <div class="result-card">
+      <h3>Results of Prediction</h3>
+      <div class="prediction-result">
+        {{ result }}
+      </div>
+      <p class="info-text">This prediction is based on the input parameters you provided.</p>
+      <a href="{{ url_for('index') }}" class="btn-home">⬅️ Back Home</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

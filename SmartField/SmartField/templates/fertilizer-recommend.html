@@ -1,0 +1,129 @@
+{% extends "index.html" %}
+{% block content %}
+
+<style>
+  .video-box {
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  /* Attractive form label styling */
+  .form-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2E7D32; /* Dark green for freshness */
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .form-control::placeholder {
+    color: #999;
+    font-style: italic;
+  }
+
+  .form-control {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 10px 12px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+  }
+</style>
+
+<div class="container pt-5 mt-5">
+  <h1 class="text-center text-success fw-bold mb-3">Fertilizer Recommendation</h1>
+  <p class="text-center fs-5 text-muted mb-5">
+    Using your soil composition data and the crop type, we can find the best fertilizer for better yield.
+  </p>
+
+  <div class="row justify-content-center align-items-start">
+    <!-- Form Section -->
+    <div class="col-lg-5 col-md-7 col-sm-10 mb-5 mb-lg-0">
+      <form action="/fertilizer-recommendation" method="POST" class="bg-light p-4 rounded shadow-sm">
+
+        <div class="mb-3">
+          <label for="temperature" class="form-label">🌡️ Soil Temperature (°C)</label>
+          <input type="number" min="0" step="any" id="temperature" name="temperature" required class="form-control" placeholder="Enter soil temperature">
+        </div>
+
+        <div class="mb-3">
+          <label for="humidity" class="form-label">💧 Soil Humidity (%)</label>
+          <input type="number" min="0" step="any" id="humidity" name="humidity" required class="form-control" placeholder="Enter soil humidity level">
+        </div>
+
+        <div class="mb-3">
+          <label for="moisture" class="form-label">🌱 Soil Moisture (%)</label>
+          <input type="number" min="0" step="any" id="moisture" name="moisture" required class="form-control" placeholder="Enter soil moisture level">
+        </div>
+
+        <div class="mb-3">
+          <label for="N" class="form-label">🧪 Azote (Nitrogen - N)</label>
+          <input type="number" min="0" id="N" name="N" required class="form-control" placeholder="Enter amount of azote">
+        </div>
+
+        <div class="mb-3">
+          <label for="P" class="form-label">🧪 Phosphorous (P)</label>
+          <input type="number" min="0" id="P" name="P" required class="form-control" placeholder="Enter amount of phosphorous">
+        </div>
+
+        <div class="mb-3">
+          <label for="K" class="form-label">🧪 Potassium (K)</label>
+          <input type="number" min="0" id="K" name="K" required class="form-control" placeholder="Enter amount of potassium">
+        </div>
+
+        <div class="mb-3">
+          <label for="soil" class="form-label">🧭 Soil Type</label>
+          <select name="soil" id="soil" class="form-select" required>
+            <option value="" disabled selected>Select soil type</option>
+            {% for i, soil in soil_types %}
+              <option value="{{i}}">{{soil}}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-4">
+          <label for="crop" class="form-label">🌾 Crop Type</label>
+          <select name="crop" id="crop" class="form-select" required>
+            <option value="" disabled selected>Select crop type</option>
+            {% for i, crop in crop_types %}
+              <option value="{{i}}">{{crop}}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success btn-lg fw-bold">Predict</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Video Section -->
+    <div class="col-lg-5 col-md-5 d-none d-md-block">
+      <div class="video-box">
+        <video autoplay loop muted playsinline>
+          <source src="./static/images/fertilizer.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

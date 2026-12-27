@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="container pt-5 mt-5">
+  <h1 class="text-center fw-bold" style="color: #4CAF50;">🌿 Crop Disease Prediction</h1>
+  <p class="text-center text-muted">Our models provide you an easy, fast, and efficient way to detect diseases in your plants.</p>
+</div>
+
+<form action="{{ url_for('find_crop_disease') }}" method="POST" enctype="multipart/form-data" style="margin-top: 30px; width: 100%; text-align: center;">
+  <div class="container mt-4">
+    <!-- Crop Selection -->
+    <div class="row mb-4 justify-content-center">
+      <div class="col-md-6 text-start">
+        <label class="form-label fw-semibold">Choose a crop:</label>
+        <select name="crop" class="form-control shadow-sm rounded" required>
+          {% for crop in crops %}
+          <option value="{{ crop }}">{{ crop }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <!-- File Upload -->
+    <div class="row mb-4 justify-content-center">
+      <div class="col-md-6 text-start">
+        <label class="form-label fw-semibold">Upload your image:</label>
+        <input class="form-control shadow-sm rounded" name="file" type="file" onchange="preview_image(event)" required>
+      </div>
+    </div>
+
+    <!-- Image Preview -->
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <img id="output-image" class="img-fluid rounded shadow-sm" 
+             src="{{ url_for('uploaded_file', filename=file_name) }}"
+"
+             onerror="this.src='./static/images/upload.png'" 
+             style="max-width: 100%; max-height: 400px; margin-bottom: 10px; border: 1px solid #ccc; padding: 8px;" />
+        <p class="text-muted fst-italic">{{ file_name }}</p>
+      </div>
+    </div>
+
+    <!-- Predict Button -->
+    <div class="row justify-content-center">
+      <div class="col-md-4">
+        <button type="submit" class="btn btn-success btn-lg w-100 shadow" style="border-radius: 30px;">🌾 Predict</button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<script type="text/javascript">
+  function preview_image(event) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      document.getElementById('output-image').src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+  }
+</script>
+
+<hr>
+
+{% endblock %}

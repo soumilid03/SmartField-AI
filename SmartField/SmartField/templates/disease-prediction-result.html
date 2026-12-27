@@ -1,0 +1,48 @@
+{% extends "index.html" %} 
+{% block content %}
+
+<section class="py-5" style="background-color: #f6fff8;">
+  <div class="container text-center mt-5">
+    <h2 class="display-6 fw-bold text-uppercase mb-4" style="color: #4CAF50;">
+      🌿 Results of Prediction
+    </h2>
+
+    <div class="mx-auto" style="max-width: 600px;">
+      <div class="card shadow-lg rounded-4 border-0">
+        <div class="card-body p-4">
+          
+          <img src="{{url_for('uploaded_file', filename=image_file_name)}}"
+               alt="Uploaded Image"
+               class="img-fluid rounded mb-3"
+               style="max-height: 400px;" />
+
+          <p class="text-muted fst-italic small">{{ image_file_name }}</p>
+
+          <h4 class="mt-4 fw-semibold">
+            Prediction: <span class="text-success fw-bold">{{ result }}</span>
+          </h4>
+
+          {% if strategy %}
+          <div class="mt-5 text-start">
+            <h5 class="fw-bold text-success mb-2">🛡️ Prevention Strategies</h5>
+            <ul class="prevention-strategy">
+              {% for tip in strategy %}
+                <li>{{ tip }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          <div class="mt-4 text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-success px-4 py-2 rounded-pill">
+              ⬅️ Back to Home
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
