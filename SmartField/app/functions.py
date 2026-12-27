@@ -1,7 +1,7 @@
 import os
 import pickle
 import numpy as np
-from tensorflow.keras.preprocessing.image import load_img
+from tensorflow.keras.utils import load_img
 from tensorflow.keras.models import load_model
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
